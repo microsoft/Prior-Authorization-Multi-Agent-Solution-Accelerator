@@ -214,6 +214,7 @@ The orchestrator coordinates four phases with four specialized agents:
   - SSE (Server-Sent Events) for live progress updates
   - Phase timeline with per-agent status cards and elapsed timer
   - 9 progress events across 5 phases (preflight → phase_1 → phase_2 → phase_3 → phase_4)
+  - If synthesis fails or returns no valid recommendation, the review reports an error rather than recording a completed recommendation or generating an audit justification.
 </details>
 
 <details>

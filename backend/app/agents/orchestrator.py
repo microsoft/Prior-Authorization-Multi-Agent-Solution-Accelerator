@@ -770,8 +770,16 @@ async def _run_review_pipeline(
             cpt_validation,
         )
 
+        if (
+            not isinstance(synthesis, dict)
+            or synthesis.get("error")
+            or synthesis.get("recommendation") not in ("approve", "pend_for_review")
+        ):
+            logger.error("Synthesis agent did not return a valid recommendation")
+            raise RuntimeError("Synthesis failed. No recommendation was generated.")
+
         p3_span.set_attribute("synthesis.recommendation",
-                              synthesis.get("recommendation", "unknown"))
+                              synthesis["recommendation"])
         p3_span.set_attribute("synthesis.confidence",
                               synthesis.get("confidence", 0.0))
 
